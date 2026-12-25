@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A LITTLE PAIR </title>
+    <!-- Bootstrap 5.3.2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons 1.11.3 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top px-3 py-2 mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-hearts me-2 text-danger"></i>A LITTLE PAIR
+                <span class="brand-tagline d-none d-md-inline">Two Hearts, One Little World.</span>
+            </a>
+            <div class="d-flex align-items-center gap-2">
+                <!-- ปุ่ม Login -->
+                <button id="loginBtn" class="btn btn-outline-pastel px-3" data-bs-toggle="modal" data-bs-target="#loginModal">
+                    <i class="bi bi-person-circle me-1"></i> เข้าสู่ระบบ
+                </button>
+                <div id="userGreeting" class="d-none align-items-center gap-2">
+                    <span class="badge bg-white text-dark border px-3 py-2 rounded-pill" id="userNameDisplay"></span>
+                    <button class="btn btn-sm btn-outline-secondary rounded-pill" onclick="logout()">ออก</button>
+                </div>
+
+                <!-- ปุ่มตะกร้าสินค้า -->
+                <button class="btn btn-pastel position-relative px-3" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                    <i class="bi bi-cart3 me-1"></i> ตะกร้า
+                    <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container pb-5">
+        <div class="row g-4">
+            <!-- เหลือแค่ฝั่งแสดงสินค้าเต็มความกว้างหน้าจอ -->
+            <div class="col-12">
+                <!-- ตัวกรองหมวดหมู่สินค้า -->
+                <div class="card card-pastel p-3 mb-4">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <span class="fw-medium me-2"><i class="bi bi-funnel me-1"></i>หมวดสินค้า:</span>
+                        <button class="btn btn-filter active px-3 py-1" data-category="ทั้งหมด">ทั้งหมด</button>
+                        <button class="btn btn-filter px-3 py-1" data-category="Plush Collection">Plush Collection</button>
+                        <button class="btn btn-filter px-3 py-1" data-category="Mini Buddy">Mini Buddy</button>
+                        <button class="btn btn-filter px-3 py-1" data-category="Mystery Pair Box">Mystery Pair Box</button>
+                        <button class="btn btn-filter px-3 py-1" data-category="Dress Me Up">Dress Me Up</button>
+                        <button class="btn btn-filter px-3 py-1" data-category="Little Gift Set">Little Gift Set</button>
+                    </div>
+                </div>
+
+                <!-- แสดงรายการสินค้า -->
+                <div id="productList" class="row g-3"></div>
+            </div>
+        </div>
+    </div>
+
+            <!-- ฝั่งขวา: ตัวกรอง + Card สินค้า -->
+            <div class="col-lg-8">
+                
+                <!-- แสดงรายการสินค้า -->
+                <div id="productList" class="row g-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer ข้อมูลของร้าน -->
+    <footer class="footer-pastel pt-5 pb-4 mt-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="footer-title mb-2"><i class="bi bi-hearts me-2 text-danger"></i>A LITTLE PAIR</h5>
+                    <p class="small fw-medium mb-2">Two Hearts, One Little World.</p>
+                    <p class="small text-muted">
+                        ร้านค้าออนไลน์สินค้า Character Merchandise และของขวัญสำหรับคู่รัก สร้างตัวละครคู่ที่เป็นตัวแทนของตนเองและคนรัก พร้อมระบบสะสมตัวละคร
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="fw-semibold mb-3">มาสคอตประจำแบรนด์</h6>
+                    <ul class="list-unstyled small text-muted">
+                        <li class="mb-1"><strong>MOCHI</strong> – เจ้าหมี ขี้อ้อน อบอุ่น ชอบกอด</li>
+                        <li class="mb-1"><strong>BUNNY</strong> – เจ้ากระต่าย ร่าเริง ขี้เล่น ชอบเซอร์ไพรส์</li>
+                        <li class="mb-1"><strong>MIMI</strong> – เจ้าแมว ขี้อ้อนเล็กน้อย เป็นตัวของตัวเอง</li>
+                        <li><strong>BROWNIE</strong> – เจ้าหมา ซื่อสัตย์ ร่าเริง ชอบดูแล</li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="fw-semibold mb-3">ช่องทางการติดต่อ</h6>
+                    <ul class="list-unstyled small text-muted mb-3">
+                        <li class="mb-1"><i class="bi bi-geo-alt-fill me-2 text-danger"></i>คลองหก ธัญบุรี จ.ปทุมธานี</li>
+                        <li class="mb-1"><i class="bi bi-envelope-fill me-2 text-danger"></i>hello@alittlepair.com</li>
+                    </ul>
+                    <div class="d-flex gap-3 fs-5">
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-line"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: var(--border-soft);">
+            <div class="text-center small text-muted">
+                &copy; 2026 A LITTLE PAIR. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal: หน้าต่าง Login -->
+    <!-- Modal: เข้าสู่ระบบ & สมัครสมาชิก -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content card-pastel border-0 p-2">
+                <div class="modal-header border-0 pb-0">
+                    <!-- แท็บสลับระหว่าง เข้าสู่ระบบ กับ สมัครสมาชิก -->
+                    <ul class="nav nav-pills w-100 gap-2" id="authTab" role="tablist">
+                        <li class="nav-item flex-fill" role="presentation">
+                            <button class="nav-link active w-100 rounded-3" id="login-tab" data-bs-toggle="pill" data-bs-target="#login-pane" type="button" role="tab">
+                                <i class="bi bi-box-arrow-in-right me-1"></i> เข้าสู่ระบบ
+                            </button>
+                        </li>
+                        <li class="nav-item flex-fill" role="presentation">
+                            <button class="nav-link w-100 rounded-3" id="register-tab" data-bs-toggle="pill" data-bs-target="#register-pane" type="button" role="tab">
+                                <i class="bi bi-person-plus me-1"></i> สมัครสมาชิก
+                            </button>
+                        </li>
+                    </ul>
+                    <button type="button" class="btn-close ms-2" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body pt-3">
+                    <div class="tab-content" id="authTabContent">
+                        <!-- แท็บ 1: ฟอร์มเข้าสู่ระบบ -->
+                        <div class="tab-pane fade show active" id="login-pane" role="tabpanel">
+                            <form id="loginForm">
+                                <div class="mb-3">
+                                    <label for="loginUsername" class="form-label">ชื่อผู้ใช้ / อีเมล</label>
+                                    <input type="text" id="loginUsername" class="form-control rounded-3" placeholder="กรอกชื่อผู้ใช้หรืออีเมล" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="loginPassword" class="form-label">รหัสผ่าน</label>
+                                    <input type="password" id="loginPassword" class="form-control rounded-3" placeholder="กรอกรหัสผ่าน" required>
+                                </div>
+                                <button type="submit" class="btn btn-pastel w-100 py-2">เข้าสู่ระบบ</button>
+                            </form>
+                        </div>
+
+                        <!-- แท็บ 2: ฟอร์มสมัครสมาชิก -->
+                        <div class="tab-pane fade" id="register-pane" role="tabpanel">
+                            <form id="registerForm">
+                                <div class="mb-3">
+                                    <label for="regName" class="form-label">ชื่อ-นามสกุล / ชื่อเล่น</label>
+                                    <input type="text" id="regName" class="form-control rounded-3" placeholder="เช่น น้องมายด์" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="regEmail" class="form-label">อีเมล</label>
+                                    <input type="email" id="regEmail" class="form-control rounded-3" placeholder="example@email.com" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="regPassword" class="form-label">รหัสผ่าน</label>
+                                    <input type="password" id="regPassword" class="form-control rounded-3" placeholder="ตั้งรหัสผ่าน (อย่างน้อย 4 ตัว)" minlength="4" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="regConfirmPassword" class="form-label">ยืนยันรหัสผ่าน</label>
+                                    <input type="password" id="regConfirmPassword" class="form-control rounded-3" placeholder="กรอกรหัสผ่านอีกครั้ง" required>
+                                </div>
+                                <button type="submit" class="btn btn-pastel w-100 py-2">สมัครสมาชิก</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Offcanvas: ตะกร้าสินค้า -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
+        <div class="offcanvas-header border-bottom" style="background-color: #fff6f8;">
+            <h5 class="offcanvas-title fw-semibold"><i class="bi bi-cart3 me-2"></i>ตะกร้าสินค้า</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="cartItems" class="flex-grow-1">
+                <p class="text-muted text-center mt-5">ยังไม่มีสินค้าในตะกร้า</p>
+            </div>
+            <div class="border-top pt-3 mt-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="fs-5 fw-medium">ราคารวมทั้งหมด:</span>
+                    <span id="cartTotal" class="fs-4 fw-bold text-danger">฿0.00</span>
+                </div>
+                <button class="btn btn-pastel w-100 py-2" onclick="checkout()">
+                    <i class="bi bi-check-circle me-1"></i> ยืนยันคำสั่งซื้อ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3.2 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
