@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Itim&family=Prompt:wght@300;400;500;600&display=swap');
+
+:root {
+    --bg-color: #f4f9fc;
+    --grid-color: #e3f0f8;
+    --card-bg: #ffffff;
+    --primary-pink: #f7c6d0;
+    --primary-pink-hover: #f2aebc;
+    --text-brown: #5c4033;
+    --text-muted: #8c7265;
+    --border-soft: #f0dde1;
+    --error-red: #d9534f;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Prompt', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image: 
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--text-brown);
+    min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-bottom: 2px solid var(--border-soft);
+    padding: 15px 20px;
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(6px);
+}
+
+.nav-container {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Itim', cursive;
+    font-size: 1.5rem;
+    color: var(--text-brown);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    padding: 6px 14px;
+    border-radius: 20px;
+    transition: 0.2s;
+    font-weight: 500;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background-color: var(--primary-pink);
+    color: var(--text-brown);
+}
+
+/* Container & Card */
+.container {
+    max-width: 720px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border: 2px solid var(--border-soft);
+    border-radius: 24px;
+    padding: 35px;
+    box-shadow: 0 8px 24px rgba(92, 64, 51, 0.06);
+}
+
+.profile-card {
+    text-align: center;
+}
+
+.avatar {
+    width: 196px;
+    height: 196px;
+    border-radius: 50%;
+    object-fit: cover;       
+    display: block;          
+    margin: 0 auto 16px;
+    border: 4px solid #fff;
+    box-shadow: 0 4px 12px rgba(247, 198, 208, 0.6);
+}
+
+h1 {
+    font-size: 1.6rem;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    text-align: left;
+    margin-bottom: 28px;
+}
+
+.info-box {
+    background-color: #fff9fa;
+    border: 1.5px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 18px;
+}
+
+.info-box h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: var(--text-brown);
+}
+
+.info-box p {
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: var(--text-muted);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tags span {
+    background-color: #e8f4fa;
+    color: var(--text-brown);
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Form */
+.form-group {
+    margin-bottom: 18px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid var(--border-soft);
+    border-radius: 14px;
+    font-size: 0.95rem;
+    color: var(--text-brown);
+    background-color: #fffdfd;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-pink-hover);
+}
+
+.error-msg {
+    color: var(--error-red);
+    font-size: 0.8rem;
+    margin-top: 4px;
+    display: block;
+    min-height: 16px;
+}
+
+/* Button */
+.btn-primary {
+    display: inline-block;
+    background-color: var(--primary-pink);
+    color: var(--text-brown);
+    border: none;
+    padding: 12px 28px;
+    border-radius: 16px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-pink-hover);
+    transform: translateY(-1px);
+}
+
+.full-width {
+    width: 100%;
+}
+.tags span.tag-lang {
+    background-color: #ffe8ee; /* สีชมพูพาสเทลอ่อน */
+    color: var(--text-brown);
+}
